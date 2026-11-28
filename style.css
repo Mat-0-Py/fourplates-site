@@ -220,3 +220,35 @@ figcaption { font-size: 0.82rem; line-height: 1.55; color: var(--inkSecondary); 
   .screens figcaption { font-size: 0.8rem; }
 }
 .tm { font-size: 0.45em; font-weight: 500; vertical-align: super; line-height: 0; margin-left: 0.1em; }
+
+/* Free and Pro: what Pro adds first, each with its free and Pro amounts, then what stays free. */
+.pro-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.pro-card { display: flex; flex-direction: column; padding: 28px; background: var(--card); border-radius: 22px; }
+.pro-card h3 { margin: 0 0 12px; font-size: 1.4rem; line-height: 1.2; }
+.pro-card p { margin: 0 0 24px; color: var(--inkSecondary); }
+.pro-card dl { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: auto 0 0; padding-top: 18px; border-top: 1px solid var(--hairline); }
+.pro-card dt { color: var(--inkSecondary); font-size: 0.72rem; font-weight: 650; letter-spacing: 0.13em; text-transform: uppercase; }
+.pro-card dd { margin: 4px 0 0; color: var(--inkSecondary); font-size: 0.92rem; line-height: 1.4; }
+.pro-card div + div dt { color: var(--ink); }
+.pro-card div + div dd { color: var(--ink); font-weight: 600; }
+.free-block { margin-top: 56px; }
+.free-block h3 { margin: 0 0 20px; font-size: 1.4rem; }
+.free-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 32px; margin: 0 0 20px; padding: 0; list-style: none; font-size: 0.95rem; line-height: 1.45; }
+.free-list li { position: relative; padding-left: 26px; }
+/* A tick drawn in ink, the site's own. */
+.free-list li::before { content: ""; position: absolute; left: 3px; top: 0.32em; width: 11px; height: 6px; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(-45deg); }
+.free-block > p { color: var(--inkSecondary); font-size: 0.95rem; max-width: 640px; }
+.compare-all { margin-top: 40px; }
+.compare-all summary { cursor: pointer; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 0.22em; text-decoration-thickness: 1px; width: max-content; }
+.compare-all summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; border-radius: 2px; }
+.compare-all .comparison { margin-top: 20px; }
+@media (max-width: 850px) {
+  .pro-grid { grid-template-columns: 1fr; gap: 20px; }
+  .free-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .pro-card { padding: 22px; }
+  .pro-card h3, .free-block h3 { font-size: 1.25rem; }
+  .free-block { margin-top: 40px; }
+  .free-list { grid-template-columns: 1fr; }
+}
