@@ -207,9 +207,10 @@ figcaption { font-size: 0.82rem; line-height: 1.55; color: var(--inkSecondary); 
 .phone-screen, .watch-screen { display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px var(--hairline), 0 18px 40px -24px rgb(0 0 0 / 0.35); }
 .phone-screen { border-radius: 13.7% / 6.3%; }
 .watch-screen { border-radius: 22.9% / 18.8%; }
-/* The Watch sits where a phone's screen would, centred in the same height. */
-.watch-frame { aspect-ratio: 640 / 1391; display: flex; align-items: center; justify-content: center; }
-.watch-frame .watch-screen { width: 82%; }
+/* Two Watch screens, a set then its rest, stacked in a phone's height: the first starts level with
+   the phones' tops and the second ends level with their feet. */
+.watch-frame { aspect-ratio: 640 / 1391; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.watch-frame .watch-screen { width: 80%; }
 .screens figcaption { font-size: 0.88rem; }
 @media (max-width: 850px) {
   .screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
