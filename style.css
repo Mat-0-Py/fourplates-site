@@ -86,14 +86,11 @@ figcaption { font-size: 0.82rem; line-height: 1.55; color: var(--inkSecondary); 
 .feature-section { padding-block: 70px 90px; border-top: 1px solid var(--hairline); }
 .section-intro { max-width: 620px; margin-bottom: 36px; }
 .section-intro > p:last-child, .switch-section > p:not(.eyebrow) { color: var(--inkSecondary); max-width: 600px; }
-.comparison { border-collapse: collapse; table-layout: fixed; width: 100%; font-size: 0.95rem; }
-.comparison caption { color: var(--inkSecondary); font-size: 0.8rem; text-align: left; margin-bottom: 12px; }
+.comparison { --cell-y: 14px; --cell-x: 20px; border-collapse: separate; border-spacing: 0; table-layout: fixed; width: 100%; font-size: 0.95rem; }
 .comparison .feature-column { width: 46%; }
-.comparison th, .comparison td { padding: 19px 20px; border-bottom: 1px solid var(--hairline); text-align: left; vertical-align: top; overflow-wrap: break-word; }
-.comparison thead { background: var(--card); }
+.comparison th, .comparison td { padding: var(--cell-y) var(--cell-x); border-bottom: 1px solid var(--hairline); text-align: left; vertical-align: top; overflow-wrap: break-word; }
 .comparison thead th { font-size: 0.85rem; }
 .comparison tbody th { font-weight: 500; }
-.comparison td { color: var(--inkSecondary); }
 .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding-top: 44px; }
 .pricing > div { border-top: 2px solid var(--ink); padding-top: 8px; }
 .pricing h3 { margin-block: 16px; }
@@ -161,8 +158,8 @@ figcaption { font-size: 0.82rem; line-height: 1.55; color: var(--inkSecondary); 
   .day-label { font-size: 24px; }
   .feature-section, .switch-section { padding-block: 48px 56px; }
   .comparison { font-size: 0.78rem; }
-  .comparison .feature-column { width: 40%; }
-  .comparison th, .comparison td { padding: 14px 8px; }
+  .comparison .feature-column { width: 54%; }
+  .comparison { --cell-y: 12px; --cell-x: 8px; }
   .comparison th:first-child { padding-left: 0; }
   .comparison thead th { font-size: 0.72rem; }
   .comparison tbody th { font-weight: 550; }
@@ -221,34 +218,44 @@ figcaption { font-size: 0.82rem; line-height: 1.55; color: var(--inkSecondary); 
 }
 .tm { font-size: 0.45em; font-weight: 500; vertical-align: super; line-height: 0; margin-left: 0.1em; }
 
-/* Free and Pro: what Pro adds first, each with its free and Pro amounts, then what stays free. */
-.pro-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.pro-card { display: flex; flex-direction: column; padding: 28px; background: var(--card); border-radius: 22px; }
-.pro-card h3 { margin: 0 0 12px; font-size: 1.4rem; line-height: 1.2; }
-.pro-card p { margin: 0 0 24px; color: var(--inkSecondary); }
-.pro-card dl { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: auto 0 0; padding-top: 18px; border-top: 1px solid var(--hairline); }
-.pro-card dt { color: var(--inkSecondary); font-size: 0.72rem; font-weight: 650; letter-spacing: 0.13em; text-transform: uppercase; }
-.pro-card dd { margin: 4px 0 0; color: var(--inkSecondary); font-size: 0.92rem; line-height: 1.4; }
-.pro-card div + div dt { color: var(--ink); }
-.pro-card div + div dd { color: var(--ink); font-weight: 600; }
-.free-block { margin-top: 56px; }
-.free-block h3 { margin: 0 0 20px; font-size: 1.4rem; }
-.free-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 32px; margin: 0 0 20px; padding: 0; list-style: none; font-size: 0.95rem; line-height: 1.45; }
-.free-list li { position: relative; padding-left: 26px; }
+/* Free and Pro: the free plan beside Pro, which is set in ink so what it adds stands out, then
+   the prices and, folded away, every feature side by side. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.plan { --plan-secondary: var(--inkSecondary); --plan-rule: var(--hairline); padding: 36px 36px 28px; background: var(--card); border-radius: 26px; }
+.plan-pro { --plan-secondary: color-mix(in srgb, var(--canvas) 66%, var(--ink)); --plan-rule: color-mix(in srgb, var(--canvas) 16%, var(--ink)); background: var(--ink); color: var(--canvas); }
+.plan h3 { margin: 0; font-size: 1.85rem; letter-spacing: -0.04em; }
+.plan-line { margin: 6px 0 22px; color: var(--plan-secondary); }
+.ticks, .benefits { margin: 0; padding: 0; list-style: none; }
+.ticks li { position: relative; padding: 9px 0 9px 30px; border-top: 1px solid var(--plan-rule); font-size: 0.95rem; line-height: 1.45; }
 /* A tick drawn in ink, the site's own. */
-.free-list li::before { content: ""; position: absolute; left: 3px; top: 0.32em; width: 11px; height: 6px; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(-45deg); }
-.free-block > p { color: var(--inkSecondary); font-size: 0.95rem; max-width: 640px; }
+.ticks li::before, .comparison .yes::before { content: ""; position: absolute; left: 3px; top: calc(9px + 0.34em); width: 11px; height: 6px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+.benefits li { display: grid; grid-template-columns: 30px 1fr; align-items: start; gap: 16px; padding: 15px 0; border-top: 1px solid var(--plan-rule); }
+.benefits svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.benefits p { margin: 0; color: var(--plan-secondary); font-size: 0.95rem; line-height: 1.45; }
+.benefits strong { display: block; margin-bottom: 2px; color: var(--canvas); font-size: 1.08rem; font-weight: 680; letter-spacing: -0.015em; }
 .compare-all { margin-top: 40px; }
 .compare-all summary { cursor: pointer; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 0.22em; text-decoration-thickness: 1px; width: max-content; }
 .compare-all summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; border-radius: 2px; }
-.compare-all .comparison { margin-top: 20px; }
+.compare-all .comparison { margin-top: 24px; }
+/* The table: Pro's column is a band of card with an ink head; what Pro adds is set in bold. */
+.comparison thead th { position: sticky; top: 0; z-index: 1; padding-block: 14px; background: var(--canvas); font-size: 0.9rem; }
+.comparison thead th:last-child { background: var(--ink); color: var(--canvas); border-radius: 14px 14px 0 0; }
+.comparison td { color: var(--ink); }
+.comparison td:last-child { background: var(--card); }
+.comparison tbody:last-child tr:last-child td:last-child { border-radius: 0 0 14px 14px; border-bottom-color: transparent; }
+.comparison .group th { padding-block: 28px 10px; color: var(--inkSecondary); font-size: 0.72rem; font-weight: 650; letter-spacing: 0.13em; text-transform: uppercase; }
+.comparison tbody:first-of-type .group th { padding-top: 18px; }
+.comparison .yes, .comparison .no { position: relative; }
+.comparison .yes::before { left: calc(var(--cell-x) + 3px); top: calc(var(--cell-y) + 0.4em); }
+.comparison .no::before { content: ""; position: absolute; left: calc(var(--cell-x) + 2px); top: calc(var(--cell-y) + 0.75em); width: 12px; height: 2px; background: var(--inkSecondary); }
+.comparison .more { font-weight: 650; }
 @media (max-width: 850px) {
-  .pro-grid { grid-template-columns: 1fr; gap: 20px; }
-  .free-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plans { grid-template-columns: 1fr; gap: 20px; }
 }
 @media (max-width: 620px) {
-  .pro-card { padding: 22px; }
-  .pro-card h3, .free-block h3 { font-size: 1.25rem; }
-  .free-block { margin-top: 40px; }
-  .free-list { grid-template-columns: 1fr; }
+  .plan { padding: 26px 22px 18px; border-radius: 22px; }
+  .plan h3 { font-size: 1.55rem; }
+  .benefits li { grid-template-columns: 26px 1fr; gap: 14px; }
+  .benefits svg { width: 26px; height: 26px; }
 }
