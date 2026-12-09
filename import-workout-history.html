@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6832326538">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+  <title>Import workout history from a CSV file · Four Plates</title>
+  <meta name="description" content="Bring your lifting log to Four Plates: import workout history from another app or a spreadsheet as a CSV file, free. Columns, dates and units explained.">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://fourplates.app/import-workout-history">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Four Plates">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Import your workout history into Four Plates">
+  <meta property="og:description" content="Bring your lifting log to Four Plates: import workout history from another app or a spreadsheet as a CSV file, free. Columns, dates and units explained.">
+  <meta property="og:url" content="https://fourplates.app/import-workout-history">
+  <meta property="og:image" content="https://fourplates.app/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Four Plates mark, four coloured plates on a bar, above the words Four Plates: Your training, in colour.">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell">
+      <a class="brand" href="./" aria-label="Four Plates home">
+        <svg class="brand-mark" viewBox="0 0 153 100" aria-hidden="true">
+          <rect class="sleeve" x="0" y="46.5" width="153" height="7" rx="3.5"/>
+          <rect class="shoulders" x="20" y="24" width="18" height="52" rx="7.2"/>
+          <rect class="chest" x="44" y="16" width="18" height="68" rx="7.2"/>
+          <rect class="back" x="68" y="8" width="18" height="84" rx="7.2"/>
+          <rect class="legs" x="92" y="0" width="18" height="100" rx="7.2"/>
+          <rect class="sleeve" x="116" y="35" width="7" height="30" rx="3.5"/>
+        </svg>
+        <span>Four Plates<sup class="tm">™</sup></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./">Home</a>
+        <a href="how-it-works">How it works</a>
+        <a href="privacy">Privacy</a>
+        <a href="terms">Terms</a>
+        <a href="support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell document" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="support">Support</a></li>
+        <li aria-current="page">Import workout history</li>
+      </ol>
+    </nav>
+    <h1>Import your workout history from a CSV file</h1>
+    <p class="lede">Bring your sessions with you from another app or a spreadsheet. Four Plates reads the common workout CSV layout, one row for each set, and importing is free.</p>
+
+    <section aria-labelledby="how-to-import">
+      <h2 id="how-to-import">How to import your history</h2>
+      <ol>
+        <li>Export your history from the other app as a CSV file, or save your spreadsheet as CSV.</li>
+        <li>In Four Plates, open Settings and tap Import Workout History.</li>
+        <li>Choose Kilograms or Pounds to match the weights in the file.</li>
+        <li>Choose your file.</li>
+      </ol>
+      <p>Four Plates tells you how many sessions and sets it imported, and your sessions appear in History.</p>
+    </section>
+
+    <section aria-labelledby="what-happens">
+      <h2 id="what-happens">What Four Plates does with the file</h2>
+      <ul>
+        <li><strong>Sessions already here are skipped.</strong> A session with the same name and start time as one already in Four Plates isn’t added again, so importing the same file twice doesn’t double your history.</li>
+        <li><strong>Exercises it doesn’t recognise become custom exercises.</strong> Four Plates recognises common exercise names. Any it doesn’t are added as custom exercises, under Other.</li>
+        <li><strong>Rows it can’t read are skipped, and it says why.</strong> For example, a date it couldn’t read, reps that aren’t whole numbers from 0 to 999, or a weight outside 0 to 1,000 kg.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="csv-layout">
+      <h2 id="csv-layout">The CSV layout Four Plates reads</h2>
+      <p>Use one row for each set. Only <code>Date</code> and <code>Exercise Name</code> are required. Columns can be in any order, and Four Plates ignores columns it doesn’t use.</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th scope="col">Column</th><th scope="col">What goes in it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>Date</code> (required)</th><td>When the session started, such as 2026-10-05 18:30:00, or just 2026-10-05. Give every row of a session the same date and time. Write the year first: dates with slashes, such as 05/10/2026, are read in the order your iPhone’s region uses.</td></tr>
+            <tr><th scope="row"><code>Workout Name</code></th><td>The session’s name, such as Push. Rows with the same date and name make one session. If it’s blank, the session is called Workout.</td></tr>
+            <tr><th scope="row"><code>Duration</code></th><td>How long the session took, such as 1h 5m, 52m or 01:05:00.</td></tr>
+            <tr><th scope="row"><code>Exercise Name</code> (required)</th><td>Such as Bench Press (Barbell) or Pull Up.</td></tr>
+            <tr><th scope="row"><code>Set Order</code></th><td>1, 2, 3 and so on for working sets. Write W for a warm-up, D for a drop set or F for a set to failure.</td></tr>
+            <tr><th scope="row"><code>Weight</code></th><td>In the unit you choose when importing. Leave it blank for bodyweight exercises.</td></tr>
+            <tr><th scope="row"><code>Reps</code></th><td>The reps in that set.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A Four Plates export has a few more columns, such as <code>Superset</code> and <code>Effort</code>, and import reads those too. Files separated by commas or by semicolons both work. If a file has a <code>Weight Unit</code> column, each row’s own unit is used.</p>
+    </section>
+
+    <section aria-labelledby="example">
+      <h2 id="example">An example file</h2>
+      <p>The start of the example file, a made-up Push session:</p>
+      <div class="table-scroll">
+        <table class="data-table sample">
+          <thead><tr><th scope="col">Date</th><th scope="col">Workout Name</th><th scope="col">Duration</th><th scope="col">Exercise Name</th><th scope="col">Set Order</th><th scope="col">Weight</th><th scope="col">Reps</th></tr></thead>
+          <tbody>
+            <tr><td>2026-10-05 18:30:00</td><td>Push</td><td>1h 5m</td><td>Bench Press (Barbell)</td><td>W</td><td>20</td><td>10</td></tr>
+            <tr><td>2026-10-05 18:30:00</td><td>Push</td><td>1h 5m</td><td>Bench Press (Barbell)</td><td>1</td><td>60</td><td>8</td></tr>
+            <tr><td>2026-10-05 18:30:00</td><td>Push</td><td>1h 5m</td><td>Bench Press (Barbell)</td><td>2</td><td>60</td><td>8</td></tr>
+            <tr><td>2026-10-05 18:30:00</td><td>Push</td><td>1h 5m</td><td>Lateral Raise (Dumbbell)</td><td>1</td><td>8</td><td>12</td></tr>
+            <tr><td>2026-10-05 18:30:00</td><td>Push</td><td>1h 5m</td><td>Triceps Pushdown (Cable)</td><td>1</td><td>25</td><td>12</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <a class="download" href="history-example.csv" download>Download the example history file (CSV)</a>
+      <p>It holds two made-up sessions, Push and Pull. Open it in any spreadsheet app, replace its rows with your own, and save it as CSV. Don’t import the example as it is, or its two sessions will be added to your history.</p>
+    </section>
+
+    <section aria-labelledby="from-a-spreadsheet">
+      <h2 id="from-a-spreadsheet">Moving your training from a spreadsheet</h2>
+      <p>Arrange your sheet like the example: one row for each set, with the session’s date and name repeated on every row of that session. Rename your column headings to match the table above, save the sheet as CSV, then import it.</p>
+    </section>
+
+    <section aria-labelledby="questions">
+      <h2 id="questions">Questions</h2>
+      <h3>Can I import a history logged in pounds?</h3>
+      <p>Yes. Choose Pounds when you import, to match the file. You can log in kilograms or pounds, and change units later in Settings.</p>
+      <h3>What happens to warm-up sets?</h3>
+      <p>Write W in <code>Set Order</code>. Warm-ups are kept in your history but never count towards volume, e1RM, records or medals.</p>
+      <h3>Does importing cost anything?</h3>
+      <p>No. Importing and exporting your history are free, with or without Four Plates Pro.</p>
+      <h3>Can I take my history out again?</h3>
+      <p>Yes. Export Workout History (CSV) saves the same layout, one row for each set. <a href="back-up-and-export#export">Export your history as CSV</a>.</p>
+    </section>
+
+    <nav class="related" aria-labelledby="related-title">
+      <h2 id="related-title">More help</h2>
+      <ul>
+        <li><a href="import-routines">Import routines from a CSV file, with a template</a></li>
+        <li><a href="back-up-and-export">Back up, restore and export your training</a></li>
+        <li><a href="how-it-works#importing-and-exporting">How Four Plates reads and exports your history</a></li>
+        <li><a href="support">All support topics</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-brand">
+        <a class="brand" href="./" aria-label="Four Plates home">
+          <svg class="brand-mark" viewBox="0 0 153 100" aria-hidden="true">
+            <rect class="sleeve" x="0" y="46.5" width="153" height="7" rx="3.5"/>
+            <rect class="shoulders" x="20" y="24" width="18" height="52" rx="7.2"/>
+            <rect class="chest" x="44" y="16" width="18" height="68" rx="7.2"/>
+            <rect class="back" x="68" y="8" width="18" height="84" rx="7.2"/>
+            <rect class="legs" x="92" y="0" width="18" height="100" rx="7.2"/>
+            <rect class="sleeve" x="116" y="35" width="7" height="30" rx="3.5"/>
+          </svg>
+          <span>Four Plates<sup class="tm">™</sup></span>
+        </a>
+        <p>Your training, in colour.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="how-it-works">How it works</a>
+        <a href="support">Support</a>
+        <a href="whats-new">What’s new</a>
+        <a href="privacy">Privacy</a>
+        <a href="terms">Terms of use</a>
+        <a href="https://apps.apple.com/app/id6832326538">App Store</a>
+        <a href="mailto:hello@fourplates.app">hello@fourplates.app</a>
+      </nav>
+      <div class="credits">
+        <p>© 2026 Mat. Four Plates™ is a trade mark of Mat, independently made in the UK.</p>
+        <p>Apple, iPhone, iPad, Mac, Apple Watch and iCloud are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

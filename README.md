@@ -17,9 +17,16 @@ removed once this site is live.
 | Privacy policy | <https://fourplates.app/privacy> |
 | Terms of use | <https://fourplates.app/terms> |
 | Support | <https://fourplates.app/support> |
+| Help: import workout history | <https://fourplates.app/import-workout-history> |
+| Help: import routines | <https://fourplates.app/import-routines> |
+| Help: Apple Watch | <https://fourplates.app/apple-watch> |
+| Help: Apple Health | <https://fourplates.app/apple-health> |
+| Help: back up and export | <https://fourplates.app/back-up-and-export> |
+| Help: iCloud sync | <https://fourplates.app/icloud-sync> |
+| Help: share a session | <https://fourplates.app/share-a-session> |
 | What’s new | <https://fourplates.app/whats-new> |
 
-Also `routine-template.csv` and `history-example.csv` (both linked from Support), `404.html`,
+Also `routine-template.csv` and `history-example.csv` (linked from the import pages), `404.html`,
 `favicon.svg`, `robots.txt`, `sitemap.xml` and `CNAME` (the custom domain for GitHub Pages).
 
 `apple-touch-icon.png` and `social-card.png` (the picture shown when a link is shared) are drawn

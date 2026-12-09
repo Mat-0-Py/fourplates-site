@@ -21,6 +21,12 @@ repeats it; it never leads.
   change the app's copy first, with Mat's say-so, then copy it across.
 - **How it works is word for word** with `HowChalkWorksView.swift` in FitnessApp. When a topic
   changes there, copy the changed topic here.
+- **Help pages repeat the app.** Support is a hub, and each topic has its own page
+  (`import-workout-history`, `import-routines`, `apple-watch`, `apple-health`,
+  `back-up-and-export`, `icloud-sync`, `share-a-session`), so each can be found by what people
+  search for. They say what the app does, naming its buttons and settings as the app shows them:
+  check a change against FitnessApp first. A new topic page goes in `sitemap.xml` with its
+  `lastmod`, and is linked from Support and the topics beside it.
 - **`routine-template.csv` stays identical** to `Website/routine-template.csv` in FitnessApp, which a
   test keeps equal to the app's template.
 - **Facts only.** Describe what the app does. No health or performance claims ("build muscle",
@@ -37,4 +43,6 @@ repeats it; it never leads.
 - **UK English**, plain and warm, no hype.
 - **Paths:** pages link to each other relatively; `404.html` uses root paths (`/style.css`) so it
   works at any missing address.
+  Support keeps every id it has had (`#importing`, `#heart-rate` and the rest), each on the card
+  for its topic, as links from elsewhere use them.
 - Commit on a branch; don't push. Mat publishes.
