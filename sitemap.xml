@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://fourplates.app/</loc></url>
-  <url><loc>https://fourplates.app/how-it-works</loc></url>
-  <url><loc>https://fourplates.app/privacy</loc></url>
-  <url><loc>https://fourplates.app/terms</loc></url>
-  <url><loc>https://fourplates.app/support</loc></url>
-  <url><loc>https://fourplates.app/whats-new</loc></url>
+  <url><loc>https://fourplates.app/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://fourplates.app/how-it-works</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://fourplates.app/support</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://fourplates.app/import-workout-history</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://fourplates.app/import-routines</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://fourplates.app/apple-watch</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://fourplates.app/apple-health</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://fourplates.app/back-up-and-export</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://fourplates.app/icloud-sync</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://fourplates.app/share-a-session</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://fourplates.app/whats-new</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://fourplates.app/privacy</loc><lastmod>2026-11-17</lastmod></url>
+  <url><loc>https://fourplates.app/terms</loc><lastmod>2026-11-17</lastmod></url>
 </urlset>
